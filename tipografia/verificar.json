@@ -1,0 +1,59 @@
+{
+ "tolerancia": 1.0,
+ "zonas_libres": [
+  "Q",
+  "comma",
+  "semicolon",
+  "slash",
+  "ampersand"
+ ],
+ "zonas_extra": {
+  "707": [
+   "ordfeminine",
+   "ordmasculine"
+  ],
+  "514": [
+   "quoteright",
+   "quotedblright",
+   "quoteleft",
+   "quotedblleft"
+  ]
+ },
+ "inflexiones": [
+  "S",
+  "s",
+  "two",
+  "question",
+  "questiondown",
+  "ampersand",
+  "a",
+  "ordfeminine",
+  "tildecomb"
+ ],
+ "astas": {
+  "I": [
+   350,
+   130
+  ],
+  "l": [
+   300,
+   118
+  ],
+  "i": [
+   240,
+   118
+  ],
+  "n": [
+   180,
+   42
+  ],
+  "H": [
+   180,
+   42
+  ],
+  "o": [
+   245,
+   42
+  ]
+ }
+}

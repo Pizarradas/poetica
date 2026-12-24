@@ -1,0 +1,9 @@
+fonts/
+proofs/
+web/
+qa/
+sources/config.yaml
+__pycache__/
+*.pyc
+instance_ufo/
+master_ufo/

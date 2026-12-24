@@ -1,0 +1,191 @@
+@layer syx.reset, syx.base, syx.tokens, syx.atoms, syx.molecules, syx.organisms, syx.app, syx.utilities;
+@font-face{font-family:Ruido;src:url('./fonts/ruido-y-verso.woff2') format('woff2');font-display:swap;font-weight:400}
+@font-face{font-family:Grotesk;src:url('./fonts/grotesk.woff2') format('woff2');font-display:swap;font-weight:400}
+
+/* Nombres de lengua en su escritura: recortes de fuentes OFL (licencias en fonts/licencias). */
+@font-face{font-family:Ruido;src:url('./fonts/poetica-ru.woff2') format('woff2');font-display:swap;font-weight:400;unicode-range:U+0400-04FF}
+@font-face{font-family:Ruido;src:url('./fonts/poetica-ar.woff2') format('woff2');font-display:swap;font-weight:400;unicode-range:U+0600-06FF}
+@font-face{font-family:Ruido;src:url('./fonts/poetica-hi.woff2') format('woff2');font-display:swap;font-weight:400;unicode-range:U+0900-097F}
+@font-face{font-family:Ruido;src:url('./fonts/poetica-zh.woff2') format('woff2');font-display:swap;font-weight:400;unicode-range:U+4E2D,U+6587,U+674E,U+767D}
+@font-face{font-family:Ruido;src:url('./fonts/poetica-ja.woff2') format('woff2');font-display:swap;font-weight:400;unicode-range:U+65E5,U+672C,U+8A9E,U+6B4C,U+3040-309F}
+
+/* POETICA's monochrome semantic palette; existing SYX roles, not a second colour system. */
+:root[data-theme="dark"] {
+  --semantic-color-bg-primary: oklch(.13 0 0);
+  --semantic-color-bg-secondary: oklch(.28 0 0);
+  --semantic-color-bg-tertiary: oklch(.40 0 0);
+  --semantic-color-bg-inverse: oklch(.96 0 0);
+  --semantic-color-text-primary: var(--semantic-color-bg-inverse);
+  --semantic-color-text-secondary: oklch(.78 0 0);
+  --semantic-color-text-tertiary: oklch(.68 0 0);
+  --semantic-color-text-inverse: var(--semantic-color-bg-primary);
+  --semantic-color-ink-dark: var(--semantic-color-bg-primary);
+  --semantic-color-border-default: oklch(.48 0 0);
+  --semantic-color-border-control: oklch(.72 0 0);
+  --semantic-color-border-strong: var(--semantic-color-text-primary);
+  --semantic-color-primary: var(--semantic-color-text-primary);
+  --semantic-color-primary-strong: var(--semantic-color-text-primary);
+  --semantic-color-primary-text: var(--semantic-color-text-primary);
+  --semantic-color-on-primary: var(--semantic-color-text-inverse);
+  --semantic-color-state-hover-primary: var(--semantic-color-text-secondary);
+  --semantic-color-on-state-hover-primary: var(--semantic-color-text-inverse);
+  --semantic-color-secondary: var(--semantic-color-text-secondary);
+  --semantic-color-secondary-text: var(--semantic-color-text-primary);
+  --semantic-color-secondary-strong: var(--semantic-color-text-primary);
+  --semantic-color-on-secondary: var(--semantic-color-text-inverse);
+  --semantic-color-state-hover-secondary: var(--semantic-color-text-primary);
+  --semantic-color-on-state-hover-secondary: var(--semantic-color-text-inverse);
+  --semantic-font-family-primary: Grotesk, Arial, sans-serif;
+  --semantic-font-family-primary-bold: var(--semantic-font-family-primary);
+  --semantic-font-family-heading: Ruido, Georgia, serif;
+  --semantic-font-family-heading-md: var(--semantic-font-family-heading);
+  --semantic-font-weight-heading: var(--semantic-font-weight-regular);
+  --semantic-font-size-h1: clamp(3.5rem, 7.5vw, 7.5rem);
+  --semantic-font-size-h2: clamp(3rem, 5.8vw, 5.8rem);
+  --semantic-line-height-heading: .94;
+  --layout-max-width: 100%;
+  --component-title-margin-bottom: 0;
+  --component-button-border-radius: var(--semantic-border-radius-full);
+  --component-progress-height: var(--semantic-border-width-thin);
+}
+:root[data-style="avant"] {
+  --semantic-color-bg-primary: oklch(.11 0 0);
+  --semantic-color-bg-tertiary: oklch(.44 0 0);
+  --semantic-font-family-heading: var(--semantic-font-family-primary);
+}
+:root[data-style="minimal"] {
+  --semantic-color-bg-primary: oklch(.10 0 0);
+  --semantic-color-bg-secondary: oklch(.24 0 0);
+  --semantic-color-bg-tertiary: oklch(.34 0 0);
+}
+
+/* Semantic → project tokens. JS reads these same roles for its NPR materials. */
+:root {
+  --poetica-paper: var(--semantic-color-bg-primary);
+  --poetica-ink: var(--semantic-color-text-primary);
+  --poetica-secondary: var(--semantic-color-text-secondary);
+  --poetica-border: var(--semantic-color-border-default);
+  --poetica-light: var(--semantic-color-bg-tertiary);
+  --poetica-metal: var(--semantic-color-bg-secondary);
+  --poetica-dark: var(--semantic-color-bg-primary);
+  --poetica-accent: var(--semantic-color-bg-tertiary);
+  --poetica-tinta-a: #c8323c;
+  --poetica-tinta-b: #1f7f9e;
+  --poetica-tinta-c: #d99a2b;
+  --poetica-tinta-final: #f0d9a4;
+  --poetica-tinta-poso: #6b3a2a;
+  --poetica-pliego: #efebe1;
+  --poetica-pliego-sombra: #98948c;
+  --poetica-noble-oro: #e2a52e;
+  --poetica-noble-plata: #d3d8dc;
+  --poetica-noble-rosa: #dc8f72;
+  --poetica-noble-platino: #a5abb8;
+  --poetica-piedra-granito: #9a8f8b;
+  --poetica-piedra-marmol: #ddd8cd;
+  --poetica-piedra-pizarra: #5c6670;
+  --poetica-piedra-arenisca: #ad9068;
+  --poetica-piedra-basalto: #4d4947;
+  --poetica-piedra-malaquita: #4c7d6b;
+  --poetica-wash: linear-gradient(to top,var(--poetica-paper) 20%,transparent);
+  --poetica-brand-family: Ruido, Georgia, serif;
+  --poetica-font-body: var(--semantic-font-family-primary);
+  --poetica-brand-size: var(--semantic-font-size-h4);
+  --poetica-lengua-size: var(--semantic-font-size-h6);
+  --poetica-toque: max(2.75rem,44px);
+  --poetica-halo: 0 0 .25em var(--poetica-paper),0 0 .5em var(--poetica-paper),0 0 1em var(--poetica-paper);
+  --component-menu-bg: color-mix(in oklab,var(--poetica-paper) 92%,var(--poetica-metal));
+  --component-menu-color: var(--poetica-secondary);
+  --component-menu-border-color: var(--poetica-border);
+  --component-menu-border-radius: 0;
+  --component-menu-item-border-radius: 0;
+  --component-menu-item-min-height: var(--poetica-toque);
+  --component-menu-item-bg-hover: var(--poetica-metal);
+  --component-menu-separator-color: var(--poetica-border);
+  --component-menu-min-width: min(20rem,calc(100vw - 2rem));
+  --component-menu-max-height: calc(100dvh - 5.5rem);
+  --poetica-caption: var(--semantic-font-size-caption);
+  --poetica-wide: var(--semantic-letter-spacing-wide);
+  --poetica-weight: var(--semantic-font-weight-regular);
+  --poetica-space-xs: var(--semantic-space-component-xs);
+  --poetica-space-sm: var(--semantic-space-component-sm);
+  --poetica-space-md: var(--semantic-space-component-md);
+  --poetica-space-lg: var(--semantic-space-layout-lg);
+  --poetica-border-width: var(--semantic-border-width-thin);
+  --poetica-z-canvas: var(--semantic-z-index-base);
+  --poetica-z-copy: 2;
+  --poetica-z-interface: var(--semantic-z-index-sticky);
+  --poetica-chapter-height: 237vh;
+  --poetica-apertura: 1.4s;
+  --poetica-apagado: .9s;
+  --poetica-ease: var(--semantic-easing-out);
+  --poetica-gutter: var(--layout-pad-1);
+  --poetica-progress-min: 2rem;
+  --poetica-paper-fade: radial-gradient(ellipse at 50% 46%,color-mix(in srgb,var(--poetica-metal) 40%,var(--poetica-paper)) 0%,var(--poetica-paper) 72%);
+}
+@media(min-width:48em){:root{--poetica-gutter:var(--layout-pad-2)}}
+@media(min-width:64em){:root{--poetica-gutter:var(--layout-pad-3)}}
+@media(min-width:80em){:root{--poetica-gutter:var(--layout-pad-4)}}
+@media(min-width:90em){:root{--poetica-gutter:var(--layout-pad-5)}}
+@media(max-width:47.99em){
+ :root[data-theme="dark"],:root[data-style="avant"]{
+  --semantic-font-size-h1:clamp(2.75rem,10vw,4.25rem);
+  --semantic-font-size-h2:clamp(2.5rem,9vw,3.75rem);
+  --semantic-space-inline-xs: var(--semantic-space-component-xs);
+  --component-button-size-sm: var(--semantic-space-component-xs);
+ }
+}
+
+@layer syx.app {
+ /* syx-reuse: checked org-app-shell — full-screen WebGL stage with floating chrome has no corresponding shell. */
+ .poetica-page{margin:0;background:var(--poetica-paper);color:var(--poetica-ink);font-family:var(--poetica-font-body)}
+ /* syx-reuse: checked layout-grid--is-edge2edge — canvas must remain fixed and span the viewport, independent of document layout. */
+ .poetica-stage{position:fixed;inset:0;z-index:var(--poetica-z-canvas);overflow:hidden;touch-action:pan-y;background:var(--poetica-paper-fade)}
+ /* syx-reuse: checked syx display and sizing utilities — canvas needs fixed render hit area. */
+ .poetica-canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity var(--poetica-apagado) var(--poetica-ease)}
+ .poetica-canvas.is-lista{opacity:1;transition-duration:var(--poetica-apertura)}
+ @media (prefers-reduced-motion:reduce){.poetica-canvas{transition:none}}
+ /* syx-reuse: checked mol-alert — renderer failure isolated to the canvas overlay. */
+ .poetica-error{position:absolute;inset:40% 10% auto 40%;padding:var(--poetica-space-md);background:var(--poetica-paper);border:var(--poetica-border-width) solid var(--poetica-border)}
+ /* syx-reuse: checked org-site-header — floating masthead composed inside real layout-grid, no navigation drawer. */
+ .poetica-header{position:fixed;inset:0 0 auto;z-index:var(--poetica-z-interface);padding-block:var(--poetica-space-md);pointer-events:none}
+ .poetica-header a{pointer-events:auto}
+ /* syx-reuse: checked atom-title and atom-link — bespoke wordmark in the project typeface. */
+ .poetica-brand{display:inline-block;font-family:var(--poetica-brand-family);font-size:var(--poetica-brand-size);line-height:1;letter-spacing:var(--poetica-wide);color:var(--poetica-ink);text-decoration:none}
+ /* syx-reuse: checked atom-btn, atom-select — el disparador es una palabra en la letra de la obra, hermana de la marca; el menú es mol-menu. */
+ .poetica-lengua{display:inline-flex;pointer-events:auto;align-items:center;min-block-size:var(--poetica-toque);margin-block:calc(var(--poetica-space-xs) * -1);margin-inline-end:calc(var(--poetica-space-xs) * -1);padding:0 var(--poetica-space-xs);border:0;background:none;color:var(--poetica-ink);text-shadow:var(--poetica-halo);font-family:var(--poetica-brand-family);font-size:var(--poetica-lengua-size);line-height:1.4;cursor:pointer}
+ .poetica-lengua:active{color:var(--poetica-secondary)}
+ .poetica-lengua__nombre{border-block-end:var(--poetica-border-width) solid var(--poetica-border)}
+ .poetica-lengua:hover .poetica-lengua__nombre,.poetica-lengua[aria-expanded=true] .poetica-lengua__nombre{border-color:currentColor}
+ .poetica-brand:focus-visible,.poetica-lengua:focus-visible{outline:var(--semantic-focus-ring-width) solid var(--poetica-ink);outline-offset:0}
+ .poetica-lengua:focus-visible{outline-offset:calc(var(--semantic-focus-ring-width) * -1)}
+ /* syx-reuse: checked mol-menu__item — nombre de la lengua a un lado y autor al otro. */
+ .poetica-idioma{pointer-events:auto;justify-content:space-between;color:var(--poetica-secondary)}
+ .poetica-idioma__nombre{font-family:var(--poetica-brand-family);font-size:var(--poetica-lengua-size);line-height:1.4}
+ .poetica-idioma__autor{font-family:var(--poetica-brand-family);font-size:var(--semantic-font-size-body);color:var(--poetica-secondary)}
+ .poetica-idioma:hover,.poetica-idioma:focus-visible,.poetica-idioma[aria-checked=true]{color:var(--poetica-ink)}
+ .poetica-idioma:active{background:var(--poetica-light)}
+ .poetica-idioma[aria-checked=true] .poetica-idioma__nombre{border-block-end:var(--poetica-border-width) solid currentColor}
+ /* syx-reuse: checked mol-toast, mol-alert — una sola línea de estado sobre la escena, sin caja ni cierre; casi siempre solo la oye el lector de pantalla. */
+ .poetica-aviso{position:fixed;inset:auto 0 var(--poetica-space-lg);z-index:var(--poetica-z-interface);margin:0;text-align:center;color:var(--poetica-ink)}
+ /* syx-reuse: checked layout-stack — scroll length is scene choreography, independent of page content flow. */
+ .poetica-story{position:relative;z-index:var(--poetica-z-copy);pointer-events:none}
+ /* syx-reuse: checked layout-grid and layout-stack — scroll spacers determine camera timing and visible chapter state. */
+ .poetica-chapter{height:var(--poetica-chapter-height)}
+ .poetica-chapter--last{height:100vh}
+ /* syx-reuse: checked org-site-footer — fixed narrative control strip uses grid, cluster and progress atom. */
+ .poetica-footer{position:fixed;inset:auto 0 0;z-index:var(--poetica-z-interface);padding-block:var(--poetica-space-sm);background:var(--poetica-wash)}
+ /* syx-reuse: checked layout-cluster, atom-progress — placement only, lets the native bar fill the row. */
+ .poetica-progress{flex:1;min-width:var(--poetica-progress-min);width:auto}
+ /* Mientras carga, la línea de avance respira; al estar lista, se queda quieta. */
+ .poetica-footer.is-cargando{animation:poetica-respira var(--poetica-apertura) ease-in-out infinite alternate}
+ @keyframes poetica-respira{from{opacity:.35}to{opacity:1}}
+ @media (prefers-reduced-motion:reduce){.poetica-footer.is-cargando{animation:none}}
+ @media(max-width:47.99em){
+  .poetica-header{padding-block:var(--poetica-space-xs)}
+  .poetica-footer{padding-block:var(--poetica-space-xs)}
+ }
+ /* syx-reuse-file: margins and scrollbar tone for the fixed chrome. */
+ .poetica-header,.poetica-footer{padding-inline:var(--poetica-space-md)}
+ .poetica-brand{font-weight:var(--poetica-weight)}
+}
+html{scrollbar-color:var(--poetica-border) var(--poetica-paper)}

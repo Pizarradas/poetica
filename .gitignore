@@ -1,0 +1,7 @@
+node_modules/
+.horno/
+*.blend[0-9]*
+dist/machine.glb
+# Simulaciones del primer prototipo, ya sin uso (3,6 MB cada una)
+src/physics/bodoni.json
+src/physics/grotesk.json

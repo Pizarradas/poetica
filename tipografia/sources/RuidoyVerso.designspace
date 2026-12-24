@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<designspace format="5.0">
+  <axes>
+    <axis tag="wght" name="Weight" minimum="400" maximum="400" default="400">
+      <labels>
+        <label uservalue="400" name="Regular" elidable="true"/>
+      </labels>
+    </axis>
+  </axes>
+  <sources>
+    <source filename="masters/RuidoyVerso-Regular.ufo" familyname="Ruido y Verso" stylename="Regular">
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </source>
+  </sources>
+  <instances>
+    <instance familyname="Ruido y Verso" stylename="Regular" filename="instances/RuidoyVerso-Regular.ufo" postscriptfontname="RuidoyVerso-Regular" stylemapfamilyname="Ruido y Verso" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </instance>
+  </instances>
+</designspace>

@@ -1,0 +1,12 @@
+# Fuente única de features. build.py la copia a cada UFO: no edites las copias.
+# Sin languagesystem, kern y mark solo actúan en DFLT y las marcas no se colocan en latín.
+languagesystem DFLT dflt;
+languagesystem latn dflt;
+
+@STEM_T = [T]; @DIAG = [V W Y v w y]; @BAJA = [a c d e g o q aacute eacute oacute]; @PUNTO = [period comma];
+feature kern {
+    pos @STEM_T [@BAJA u r s n m p] -58; pos @STEM_T @PUNTO -70; pos @STEM_T [A Aacute] -46;
+    pos [V W Y] @BAJA -38; pos [V W Y] [A Aacute] -52; pos [V W Y] @PUNTO -72; pos [A Aacute] [V W Y] -52; pos [A Aacute] T -46;
+    pos L [T V W Y] -56; pos L [quoteright quotedblright] -60; pos [P F] [A Aacute @PUNTO] -56; pos [P F] @BAJA -18;
+    pos [v w y] @PUNTO -44; pos r @PUNTO -36; pos [C O D Q] [A V W Y] -10; pos [r f] @BAJA -8;
+} kern;

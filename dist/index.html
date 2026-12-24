@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es" data-theme="dark" data-style="classic"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Una máquina que convierte ruido en poesía. Once poemas en su lengua original."><meta name="theme-color" content="#070707"><meta name="color-scheme" content="dark"><meta property="og:type" content="website"><meta property="og:title" content="POETICA"><meta property="og:description" content="Una máquina que convierte ruido en poesía. Once poemas en su lengua original."><title>POETICA</title><link rel="icon" href="./icono.svg" type="image/svg+xml"><link rel="modulepreload" href="./app.js"><link rel="preload" href="./machine.bin" as="fetch" crossorigin="anonymous"><link rel="preload" href="./fonts/ruido-y-verso.woff2" as="font" type="font/woff2" crossorigin="anonymous"><link rel="stylesheet" href="./vendor/syx.css"><link rel="stylesheet" href="./style.css"></head>
+<body class="poetica-page">
+<div class="poetica-stage" id="stage"><canvas id="scene" class="poetica-canvas" role="img" aria-label="Una máquina de tubos, engranajes y un corazón de fuego que filtra letras, las funde y las convierte en un poema."></canvas><noscript><p class="poetica-error">Esta obra necesita JavaScript para funcionar.</p></noscript><div id="error" class="poetica-error" role="alert" hidden>Este dispositivo no ha podido iniciar la escena 3D.</div></div>
+<header class="poetica-header">
+ <div class="layout-grid layout-grid--align-center">
+  <div class="layout-grid__col-xs-12"><div class="layout-cluster layout-cluster--between">
+   <a href="#" class="poetica-brand" aria-label="POETICA, volver al principio"><span>POETICA</span></a>
+   <div class="mol-menu">
+    <button class="mol-menu__trigger poetica-lengua" type="button" id="idiomas-boton" aria-haspopup="menu" aria-expanded="false" aria-controls="idiomas" popovertarget="idiomas"><span class="poetica-lengua__nombre">Idiomas</span></button>
+    <div class="mol-menu__list poetica-idiomas" id="idiomas" role="menu" aria-labelledby="idiomas-boton" popover="auto" data-lenis-prevent>
+     <a class="mol-menu__item poetica-idioma" role="menuitemradio" aria-checked="false" data-poema="es" href="?poema=es"><bdi class="poetica-idioma__nombre" lang="es">Español</bdi> <bdi class="poetica-idioma__autor" lang="es">Bécquer</bdi></a>
+     <a class="mol-menu__item poetica-idioma" role="menuitemradio" aria-checked="false" data-poema="en" href="?poema=en"><bdi class="poetica-idioma__nombre" lang="en">English</bdi> <bdi class="poetica-idioma__autor" lang="en">Blake</bdi></a>
+     <a class="mol-menu__item poetica-idioma" role="menuitemradio" aria-checked="false" data-poema="fr" href="?poema=fr"><bdi class="poetica-idioma__nombre" lang="fr">Français</bdi> <bdi class="poetica-idioma__autor" lang="fr">Verlaine</bdi></a>
+     <a class="mol-menu__item poetica-idioma" role="menuitemradio" aria-checked="false" data-poema="de" href="?poema=de"><bdi class="poetica-idioma__nombre" lang="de">Deutsch</bdi> <bdi class="poetica-idioma__autor" lang="de">Heine</bdi></a>
+     <a class="mol-menu__item poetica-idioma" role="menuitemradio" aria-checked="false" data-poema="it" href="?poema=it"><bdi class="poetica-idioma__nombre" lang="it">Italiano</bdi> <bdi class="poetica-idioma__autor" lang="it">Dante</bdi></a>
+     <a class="mol-menu__item poetica-idioma" role="menuitemradio" aria-checked="false" data-poema="pt" href="?poema=pt"><bdi class="poetica-idioma__nombre" lang="pt">Português</bdi> <bdi class="poetica-idioma__autor" lang="pt">Pessoa</bdi></a>
+     <a class="mol-menu__item poetica-idioma" role="menuitemradio" aria-checked="false" data-poema="ru" href="?poema=ru"><bdi class="poetica-idioma__nombre" lang="ru">Русский</bdi> <bdi class="poetica-idioma__autor" lang="ru">Пушкин</bdi></a>
+     <a class="mol-menu__item poetica-idioma" role="menuitemradio" aria-checked="false" data-poema="ar" href="?poema=ar"><bdi class="poetica-idioma__nombre" lang="ar">العربية</bdi> <bdi class="poetica-idioma__autor" lang="ar">المتنبي</bdi></a>
+     <a class="mol-menu__item poetica-idioma" role="menuitemradio" aria-checked="false" data-poema="hi" href="?poema=hi"><bdi class="poetica-idioma__nombre" lang="hi">हिन्दी</bdi> <bdi class="poetica-idioma__autor" lang="hi">कबीर</bdi></a>
+     <a class="mol-menu__item poetica-idioma" role="menuitemradio" aria-checked="false" data-poema="zh" href="?poema=zh"><bdi class="poetica-idioma__nombre" lang="zh-Hans">中文</bdi> <bdi class="poetica-idioma__autor" lang="zh-Hans">李白</bdi></a>
+     <a class="mol-menu__item poetica-idioma" role="menuitemradio" aria-checked="false" data-poema="ja" href="?poema=ja"><bdi class="poetica-idioma__nombre" lang="ja">日本語</bdi> <bdi class="poetica-idioma__autor" lang="ja">いろは歌</bdi></a>
+    </div>
+   </div>
+  </div></div>
+ </div>
+</header>
+<main id="story" class="poetica-story">
+<section class="poetica-chapter is-active" id="intro"><div class="syx-sr-only"><h1>Del caos al verso.</h1><p>Una máquina que transforma el abecedario en poesía.</p></div></section>
+<section class="poetica-chapter" id="alphabet"><div class="syx-sr-only"><h2>La materia prima.</h2><p id="cuenta">Las letras caen, chocan y giran.</p></div></section>
+<section class="poetica-chapter" id="filter"><div class="syx-sr-only"><h2>Filtro de caracteres.</h2><p>La primera cámara descarta las letras ausentes del poema.</p></div></section>
+<section class="poetica-chapter" id="quota"><div class="syx-sr-only"><h2>Filtro de excedentes.</h2><p>La segunda cámara descarta las repeticiones que sobran.</p></div></section>
+<section class="poetica-chapter" id="compose"><div class="syx-sr-only"><h2>La composición.</h2><p>Los caracteres se distinguen, se agrupan y encuentran su ritmo.</p></div></section>
+<section class="poetica-chapter poetica-chapter--last" id="poem"><div class="syx-sr-only"><h2>El poema.</h2><p id="verso">Del ruido nace una voz. De la voz, un breve viento. Y en el hueco de una letra, cabe el mundo un momento.</p></div></section>
+</main>
+<p id="aviso" class="poetica-aviso syx-sr-only" role="status"></p>
+<footer class="poetica-footer is-cargando" id="avance"><div class="layout-grid layout-grid--align-center">
+ <div class="layout-grid__col-xs-12"><div class="layout-cluster layout-cluster--xs"><progress id="progress" class="atom-progress poetica-progress" max="100" value="0" aria-label="Progreso del recorrido">0%</progress></div></div>
+</div></footer>
+<script type="module" src="./app.js"></script></body></html>
