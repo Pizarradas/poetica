@@ -10,9 +10,10 @@
     "fonts": "node scripts/fonts.mjs",
     "check": "node scripts/check-physics.mjs",
     "build:front": "node scripts/build-front.mjs",
-    "check:syx": "syx-scan src/front src/main.js --fallar-si-media"
+    "check:syx": "syx-scan src/front src/main.js --fallar-si-media",
+    "check:dist": "node scripts/check-dist.mjs"
   },
-  "license": "UNLICENSED",
+  "license": "SEE LICENSE IN LICENSE-OBRA.md",
   "type": "module",
   "dependencies": {
     "@dimforge/rapier3d-compat": "^0.18.1",

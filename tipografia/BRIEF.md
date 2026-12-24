@@ -7,7 +7,7 @@ POETICA convierte ruido en verso. Su letra tenía que salir de la misma máquina
 
 ## Uso
 Título, mar de palabras, letras 3D (humo, piedra, metal) y poema en papel. Español. De 21 px a titular. Un peso, Regular.
-Licencia: **pendiente de decidir** (los campos van vacíos).
+Licencia: todos los derechos reservados (`../LICENSE-OBRA.md`). Los campos de la fuente siguen vacíos.
 
 ## Lógica de forma
 - **Un solo trazo lleno por letra** (T=118); el resto es hilo que sostiene (M=42) o hilo horizontal (F=31).
@@ -20,4 +20,4 @@ Licencia: **pendiente de decidir** (los campos van vacíos).
 1 Luna (elegida) · 2 Columna, dos llenos: demasiado clásica · 3 Filtro, lleno partido: a tamaño pequeño ensucia y en 3D deja trozos sueltos. De la 3 se tomó la barra vertida.
 
 ## Pendiente de aprobación por la persona
-Dirección elegida, nombre (sin búsqueda de marca) y licencia.
+Dirección elegida y nombre (sin búsqueda de marca).
