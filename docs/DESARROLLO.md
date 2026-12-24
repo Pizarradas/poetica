@@ -42,6 +42,8 @@ La geometría está en `blender/poetica.blend`, colección `MAQUINA`.
 
 ## Publicar
 
-Cuando haya dirección definitiva, añade en `src/front/index.html` una imagen para compartir (`og:image`): esa etiqueta exige la dirección completa.
+La obra se publica sola en https://pizarradas.github.io/poetica/ cada vez que llega a `main` un cambio en `dist/`. Lo hace `.github/workflows/pages.yml`, que sube esa carpeta tal cual: **ejecuta `npm run build` antes del commit** o la web no cambiará.
 
-`dist/` es un sitio estático con rutas relativas: sirve cualquier alojamiento, incluido GitHub Pages. Activa la compresión en el servidor: `app.js` pasa de unos 950 KB a unos 290 KB.
+Requiere un ajuste una sola vez: en GitHub, Settings → Pages → Source: «GitHub Actions».
+
+Las rutas son relativas, así que `dist/` sirve en cualquier otro alojamiento estático. Si cambia la dirección, actualízala en las etiquetas `og:` y `canonical` de `src/front/index.html`. La imagen al compartir es `src/front/compartir.jpg` (1200 × 630).

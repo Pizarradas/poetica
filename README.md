@@ -13,7 +13,9 @@ Es una obra web interactiva: el scroll mueve la máquina, hacia delante y hacia 
 
 ## Verla
 
-`dist/` ya está compilado. Con [Node.js](https://nodejs.org) instalado:
+**[pizarradas.github.io/poetica](https://pizarradas.github.io/poetica/)**
+
+También en tu equipo: `dist/` ya está compilado. Con [Node.js](https://nodejs.org) instalado:
 
 ```bash
 npm start

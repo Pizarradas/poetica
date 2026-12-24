@@ -16,7 +16,7 @@ writeFileSync('dist/index.html',readFileSync('src/front/index.html','utf8').repl
 rmSync('dist/poemas',{recursive:true,force:true});mkdirSync('dist/poemas',{recursive:true});for(const p of poemas)if(existsSync(`src/physics/${p.id}.bin`))copyFileSync(`src/physics/${p.id}.bin`,`dist/poemas/${p.id}.bin`);
 for(const p of poemas)if(p.fuente)copyFileSync(`src/fonts/poetica-${p.id}.woff2`,`dist/fonts/poetica-${p.id}.woff2`);
 cpSync('src/fonts/licencias','dist/fonts/licencias',{recursive:true});
-copyFileSync('src/front/poetica.css','dist/style.css');
+copyFileSync('src/front/poetica.css','dist/style.css');copyFileSync('src/front/compartir.jpg','dist/compartir.jpg');
 writeFileSync('dist/machine.bin',gzipSync(empaquetarModelo(readFileSync('src/models/machine.glb')),{level:9}));rmSync('dist/machine.glb',{force:true});
 copyFileSync('src/fonts/ruido-y-verso.woff2','dist/fonts/ruido-y-verso.woff2');
 // Icono: la P de «Ruido y Verso», sacada de la propia fuente.
