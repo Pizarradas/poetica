@@ -1,9 +1,11 @@
 # Licencias
 
-## Pendiente de decidir
+## Del proyecto
 
-- **El proyecto** no tiene licencia todavía. Mientras no haya un archivo `LICENSE`, publicarlo permite verlo, pero no reutilizarlo.
-- **«Ruido y Verso»**, la tipografía propia, tampoco: ni nombre definitivo ni licencia.
+- **Código:** MIT, en [`LICENSE`](../LICENSE).
+- **Obra y tipografía «Ruido y Verso»:** todos los derechos reservados. El detalle, en [`LICENSE-OBRA.md`](../LICENSE-OBRA.md).
+
+El nombre de la tipografía sigue siendo provisional.
 
 ## De terceros
 

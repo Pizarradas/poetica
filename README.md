@@ -49,8 +49,14 @@ Probado con Node 24.
 | [Luz y rendimiento](docs/LUZ-Y-RENDIMIENTO.md) | La luz del tubo y la nitidez adaptable |
 | [Poemas e idiomas](docs/POEMAS-E-IDIOMAS.md) | Los once poemas y cómo añadir otro |
 | [Desarrollo](docs/DESARROLLO.md) | Comandos, física, Blender, comprobaciones y publicación |
-| [Licencias](docs/LICENCIAS.md) | Dependencias, fuentes y lo que falta por decidir |
+| [Licencias](docs/LICENCIAS.md) | Licencias del proyecto, dependencias y fuentes |
 
 ## Hecha con
 
 [Three.js](https://threejs.org), [GSAP](https://gsap.com), [Lenis](https://github.com/darkroomengineering/lenis), [Rapier](https://rapier.rs), [SYX](https://github.com/Pizarradas/syx) y Blender. La letra, «Ruido y Verso», está dibujada para esta obra.
+
+## Licencia
+
+El código es [MIT](LICENSE). La obra (máquina, imágenes, textos) y la tipografía «Ruido y Verso» tienen [todos los derechos reservados](LICENSE-OBRA.md).
+
+© 2026 José Luis Pizarro Feo
