@@ -9,6 +9,7 @@
 | `npm test` | `check` y `check:syx` |
 | `npm run check` | Comprueba las caídas de los once poemas; `-- fr` comprueba uno |
 | `npm run check:syx` | Comprueba clases y tokens contra SYX |
+| `npm run check:dist` | Tras compilar, comprueba que `dist/` coincide con el commit |
 | `npm run bake` | Repite las simulaciones; `-- fr ja` solo esas |
 | `npm run fonts` | Convierte los TTF en contornos para Three.js |
 
@@ -43,6 +44,8 @@ La geometría está en `blender/poetica.blend`, colección `MAQUINA`.
 ## Publicar
 
 La obra se publica sola en https://pizarradas.github.io/poetica/ cada vez que llega a `main` un cambio en `dist/`. Lo hace `.github/workflows/pages.yml`, que sube esa carpeta tal cual: **ejecuta `npm run build` antes del commit** o la web no cambiará.
+
+En cada push, `.github/workflows/comprobar.yml` pasa los tests, compila y avisa si `dist/` no corresponde a `src/`. No bloquea la publicación.
 
 Requiere un ajuste una sola vez: en GitHub, Settings → Pages → Source: «GitHub Actions».
 
