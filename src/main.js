@@ -148,7 +148,7 @@ async function montar(pausa=()=>{}){
  if(pausa===hueco)await renderer.compileAsync(scene,camera).catch(()=>{});
  letters=lista;lettering=nueva;dust=polvo;
 }
-usar(await primero.catch(otra).catch(()=>{actual=poemas[0];return traer(actual.id);}).catch(e=>{const a=$('#error');a.textContent='No se ha podido cargar el poema. Recarga la página.';a.hidden=false;throw e;}));
+usar(await primero.catch(otra).catch(()=>{actual=poemas[0];return traer(actual.id);}).catch(e=>{const a=$('#error');a.textContent='The poem could not be loaded. Please reload the page.';a.hidden=false;throw e;}));
 const quatA=new THREE.Quaternion(),quatB=new THREE.Quaternion();
 const intakeOut=path.getTangentAt(0).negate(),intakeSide=V(0,0,1).cross(intakeOut).normalize();
 function samplePhysics(p){
@@ -202,10 +202,10 @@ $('.poetica-brand').addEventListener('click',e=>{e.preventDefault();if(cambiando
 const boton=$('.poetica-lengua'),opciones=$$('.poetica-idioma'),aviso=$('#aviso');initMenus();
 const lista=$('#idiomas'),alinear=()=>{if(boton.getAttribute('aria-expanded')==='true')lista.style.left=Math.max(8,boton.getBoundingClientRect().right-lista.offsetWidth)+'px';};lista.addEventListener('toggle',alinear);addEventListener('resize',alinear);
 function rotular(){
- boton.querySelector('.poetica-lengua__nombre').textContent=actual.nombre;boton.lang=actual.lang;boton.setAttribute('aria-label','Idioma del poema: '+actual.nombre);
+ boton.querySelector('.poetica-lengua__nombre').textContent=actual.nombre;boton.lang=actual.lang;boton.setAttribute('aria-label','Poem language: '+actual.nombre);
  for(const o of opciones)o.setAttribute('aria-checked',String(o.dataset.poema===actual.id));
  const t=$('#verso');t.lang=actual.lang;t.dir=actual.dir??'ltr';t.textContent=actual.versos.join(' ')+(actual.autor?' ('+actual.autor+', '+actual.titulo+')':'');
- $('#cuenta').textContent=letterStream.length+' letras caen, chocan y giran.';backdrop.measure();}
+ $('#cuenta').textContent=letterStream.length+' letters fall, collide and spin.';backdrop.measure();}
 rotular();
 const quieto=reduced||software,barra=$('#progress');let telon=null,siguiente=null;
 const mar=(meta,s)=>{gsap.killTweensOf(backdrop.vela);return quieto?(backdrop.vela.value=meta,null):gsap.to(backdrop.vela,{value:meta,duration:s,ease:'sine.inOut'});};
@@ -230,7 +230,7 @@ async function elegir(p){
   if(siguiente&&siguiente.id!==actual.id)return elegir(siguiente);
   encender();mar(1,reseteo.mar);if(quieto)return;
   const mio=actual;gsap.delayedCall(reseteo.espera,()=>{if(!cambiando&&actual===mio&&!partitura.sonando&&trigger.progress<.004)partitura.reproducir(trigger.progress,mover);});
- }catch(e){console.error(e);actual=vuelve;rotular();aviso.lang='es';aviso.textContent='No se ha podido cargar el poema. Vuelve a intentarlo.';aviso.classList.remove('syx-sr-only');setTimeout(()=>aviso.classList.add('syx-sr-only'),6000);cambiando=false;siguiente=null;lenis.start();if(!canvas.classList.contains('is-lista'))encender();mar(1,.6);}
+ }catch(e){console.error(e);actual=vuelve;rotular();aviso.lang='en';aviso.textContent='The poem could not be loaded. Please try again.';aviso.classList.remove('syx-sr-only');setTimeout(()=>aviso.classList.add('syx-sr-only'),6000);cambiando=false;siguiente=null;lenis.start();if(!canvas.classList.contains('is-lista'))encender();mar(1,.6);}
 }
 for(const o of opciones)o.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();elegir(poemas.find(p=>p.id===o.dataset.poema));});
 // Quien mira manda: la rueda, el dedo o una tecla de desplazamiento interrumpen el rebobinado allí donde esté.
